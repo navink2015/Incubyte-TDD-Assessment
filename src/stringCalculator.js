@@ -11,7 +11,7 @@ function add(numbers) {
   }
   
   return numbers
-    .split(',')
+    .split(/,|\n/)
     .reduce((sum, num) => sum + parseInt(num), 0);
 }
 
