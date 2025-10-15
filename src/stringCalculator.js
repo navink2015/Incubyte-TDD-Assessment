@@ -18,10 +18,20 @@ function add(numbers) {
   }
    const escapedDelimiter = delimiter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
    const regex = new RegExp(escapedDelimiter, 'g');
-  return numberString
+  const numArray = numberString
     .replace(regex, ',')
-    .split(/,|\n|;/)
-    .reduce((sum, num) => sum + parseInt(num), 0);
+    .replace(/\n/g, ',')
+    .split(',');
+  
+  const negativeNumbers = numArray
+    .map(num => parseInt(num))
+    .filter(num => num < 0);
+  
+  if (negativeNumbers.length > 0) {
+    throw new Error(`negative numbers not allowed ${negativeNumbers.join(', ')}`);
+  }
+  
+  return numArray.reduce((sum, num) => sum + parseInt(num), 0);
 }
 
 module.exports = { add };

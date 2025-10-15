@@ -30,5 +30,20 @@ describe('String Calculator', () => {
     expect(add("//;\n1;2")).toBe(3);
     expect(add("//|\n1|2|3")).toBe(6);
   });
+
+  describe('Negative number validation', () => {
+  test('throws exception for single negative number', () => {
+    expect(() => add("1,-2,3")).toThrow("negative numbers not allowed -2");
+  });
+
+  test('throws exception showing all negative numbers', () => {
+    expect(() => add("1,-2,-3,4")).toThrow("negative numbers not allowed -2, -3");
+    expect(() => add("-1,-2")).toThrow("negative numbers not allowed -1, -2");
+  });
+  
+  test('throws exception with custom delimiter and negative numbers', () => {
+    expect(() => add("//;\n1;-2;3")).toThrow("negative numbers not allowed -2");
+  });
+});
 });
 
